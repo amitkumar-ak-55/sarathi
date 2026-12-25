@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Saarthi — Vernacular Voice Co-Pilot",
+  "version": "1.0.0",
+  "description": "Zero-click vernacular voice guide for Indian portals. Never clicks, never reads what you type.",
+  "permissions": ["activeTab", "scripting", "offscreen", "storage", "tabs"],
+  "host_permissions": [
+    "*://*.parivahan.gov.in/*",
+    "*://*.epfindia.gov.in/*",
+    "http://localhost:8000/*",
+    "https://saarthi-api.onrender.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Toggle Saarthi Voice Guide",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saarthi Voice Guide — Microphone Permission</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 480px; margin: 40px auto; padding: 20px; line-height: 1.5; }
+    h1 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    p { color: #333; }
+    .error { color: #c00; margin-top: 1rem; display: none; }
+    .retry-btn { margin-top: 1rem; padding: 10px 16px; background: #0056b3; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Saarthi Voice Guide</h1>
+  <p>Saarthi needs microphone access to guide you by voice. This is a one-time permission check.</p>
+  <div id="error" class="error"></div>
+  <button id="retryBtn" class="retry-btn" style="display:none;">Retry</button>
+  <script src="permissions.js"></script>
+</body>
+</html>
