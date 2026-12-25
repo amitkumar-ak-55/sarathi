@@ -1,0 +1,81 @@
+{
+  "url": "https://sarathi.parivahan.gov.in/sarathiservice/dlServicesDet.do",
+  "page_title": "Services on Driving Licence",
+  "page_headings": [
+    "Application for Services on Driving Licence",
+    "DL Renewal"
+  ],
+  "has_active_modal": false,
+  "elements": [
+    {
+      "id": "s_1",
+      "tag": "input",
+      "interaction_kind": "user_choice",
+      "is_private_input": false,
+      "is_visible": true,
+      "text": "I agree to declaration",
+      "aria_label": "",
+      "placeholder": "",
+      "input_type": "checkbox",
+      "context_hint": "",
+      "parent_menu": "",
+      "quadrant": "center"
+    },
+    {
+      "id": "s_2",
+      "tag": "input",
+      "interaction_kind": "private_text_input",
+      "is_private_input": true,
+      "is_visible": true,
+      "text": "Driving Licence Number",
+      "aria_label": "",
+      "placeholder": "Enter DL Number",
+      "input_type": "text",
+      "context_hint": "",
+      "parent_menu": "",
+      "quadrant": "center"
+    },
+    {
+      "id": "s_3",
+      "tag": "input",
+      "interaction_kind": "private_text_input",
+      "is_private_input": true,
+      "is_visible": true,
+      "text": "Date of Birth",
+      "aria_label": "",
+      "placeholder": "DD-MM-YYYY",
+      "input_type": "text",
+      "context_hint": "",
+      "parent_menu": "",
+      "quadrant": "center"
+    },
+    {
+      "id": "s_4",
+      "tag": "input",
+      "interaction_kind": "private_text_input",
+      "is_private_input": true,
+      "is_visible": true,
+      "text": "Enter Captcha",
+      "aria_label": "",
+      "placeholder": "",
+      "input_type": "text",
+      "context_hint": "",
+      "parent_menu": "",
+      "quadrant": "bottom-center"
+    },
+    {
+      "id": "s_5",
+      "tag": "button",
+      "interaction_kind": "action",
+      "is_private_input": false,
+      "is_visible": true,
+      "text": "Proceed",
+      "aria_label": "",
+      "placeholder": "",
+      "input_type": "",
+      "context_hint": "",
+      "parent_menu": "",
+      "quadrant": "bottom-center"
+    }
+  ]
+}

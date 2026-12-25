@@ -1,0 +1,67 @@
+{
+  "url": "https://parivahan.gov.in/parivahan/",
+  "page_title": "Welcome! | Parivahansewa",
+  "page_headings": [
+    "Driving License Related Services",
+    "Vehicle Related Services"
+  ],
+  "has_active_modal": false,
+  "elements": [
+    {
+      "id": "s_1",
+      "tag": "a",
+      "interaction_kind": "action",
+      "is_private_input": false,
+      "is_visible": true,
+      "text": "Online Services",
+      "aria_label": "",
+      "placeholder": "",
+      "input_type": "",
+      "context_hint": "",
+      "parent_menu": "",
+      "quadrant": "top-left"
+    },
+    {
+      "id": "s_2",
+      "tag": "a",
+      "interaction_kind": "action",
+      "is_private_input": false,
+      "is_visible": true,
+      "text": "Informational Services",
+      "aria_label": "",
+      "placeholder": "",
+      "input_type": "",
+      "context_hint": "",
+      "parent_menu": "",
+      "quadrant": "top-left"
+    },
+    {
+      "id": "s_3",
+      "tag": "a",
+      "interaction_kind": "action",
+      "is_private_input": false,
+      "is_visible": true,
+      "text": "Skip to navigation",
+      "aria_label": "",
+      "placeholder": "",
+      "input_type": "",
+      "context_hint": "",
+      "parent_menu": "",
+      "quadrant": "top-left"
+    },
+    {
+      "id": "s_4",
+      "tag": "a",
+      "interaction_kind": "action",
+      "is_private_input": false,
+      "is_visible": false,
+      "text": "Driving License Related Services",
+      "aria_label": "",
+      "placeholder": "",
+      "input_type": "",
+      "context_hint": "",
+      "parent_menu": "Online Services",
+      "quadrant": "top-left"
+    }
+  ]
+}
