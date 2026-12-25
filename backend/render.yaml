@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: saarthi-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -e .
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: SARVAM_STT_MODEL
+        value: saaras:v4
+      - key: SARVAM_LLM_MODEL
+        value: sarvam-105b-conversations
+      - key: SARVAM_TTS_MODEL
+        value: bulbul:v4-pro
+      - key: SARVAM_TTS_FALLBACK_MODEL
+        value: bulbul:v4-flash
+      - key: ENABLE_PRONUNCIATION_DICT
+        value: "false"
