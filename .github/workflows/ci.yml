@@ -1,0 +1,138 @@
+name: Saarthi CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-and-extension:
+    name: Hygiene & Chrome Extension Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify no secrets or artifacts tracked
+        run: |
+          if git ls-files | grep -E '(^backend/\.env$|backend/scripts/out/|^dist/|\.wav$|\.mp3$|\.webm$)'; then
+            echo "ERROR: Unnecessary secret or build artifact tracked in git!"
+            exit 1
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Chrome MV3 extension & privacy invariants
+        if: ${{ hashFiles('extension/manifest.json') != '' }}
+        run: |
+          for f in $(find extension -name '*.js'); do
+            echo "Syntax checking $f"
+            node --check "$f"
+          done
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+
+          m = json.loads(Path("extension/manifest.json").read_text(encoding="utf-8"))
+          assert m["manifest_version"] == 3
+          assert "offscreen" in m["permissions"]
+          assert "sidePanel" not in m["permissions"]
+
+          banned = [
+              r"\.click\s*\(",
+              r"\.submit\s*\(",
+              r"\.focus\s*\(",
+              r"\.value\b",
+              r"\.defaultValue\b",
+              r"dispatchEvent\s*\(",
+              r"\bfetch\s*\(",
+              r"\bWebSocket\b",
+              r"\bgetUserMedia\b",
+              r"<\s*audio\b",
+          ]
+          hits = [
+              (p.name, pat)
+              for p in sorted(Path("extension/content").glob("*.js"))
+              for pat in banned
+              if re.search(pat, p.read_text(encoding="utf-8"))
+          ]
+          assert not hits, f"Static invariant violations: {hits}"
+          print("Extension syntax, manifest, and privacy invariants passed.")
+          PY
+
+      - name: Package Chrome extension ZIP (CD artifact)
+        if: ${{ hashFiles('extension/manifest.json') != '' }}
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          Path("dist").mkdir(exist_ok=True)
+          zp = Path("dist/saarthi-extension.zip")
+          ext = Path("extension")
+          with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as zf:
+              for p in sorted(ext.rglob("*")):
+                  if p.is_file():
+                      zf.write(p, p.relative_to(ext).as_posix())
+          print(f"Packaged {zp} ({zp.stat().st_size} bytes)")
+          PY
+
+      - name: Upload extension ZIP artifact
+        if: ${{ hashFiles('extension/manifest.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: saarthi-extension
+          path: dist/saarthi-extension.zip
+          retention-days: 14
+
+  backend-ci:
+    name: Backend Compile & Pytest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies & run tests
+        if: ${{ hashFiles('backend/pyproject.toml') != '' }}
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          python -m compileall -q app
+          if [ -d tests ]; then
+            pytest -v
+          fi
+
+  render-cd:
+    name: Trigger Render Deploy (CD)
+    needs: [hygiene-and-extension, backend-ci]
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Render deploy hook (if configured)
+        env:
+          HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$HOOK_URL" ]; then
+            curl -fsSL -X POST "$HOOK_URL"
+            echo "Render deploy triggered."
+          else
+            echo "RENDER_DEPLOY_HOOK_URL secret not set; skipping deploy hook."
+          fi

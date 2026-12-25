@@ -1,0 +1,27 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+# Generated test audio / local artifacts
+*.wav
+*.mp3
+*.webm
+backend/scripts/out/
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
