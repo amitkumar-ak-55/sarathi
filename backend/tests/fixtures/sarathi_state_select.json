@@ -1,0 +1,52 @@
+{
+  "url": "https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do",
+  "page_title": "Home",
+  "page_headings": [
+    "Select State Name"
+  ],
+  "has_active_modal": false,
+  "elements": [
+    {
+      "id": "s_1",
+      "tag": "select",
+      "interaction_kind": "user_choice",
+      "is_private_input": false,
+      "is_visible": true,
+      "text": "---Select State Name---",
+      "aria_label": "Select State Name",
+      "placeholder": "",
+      "input_type": "",
+      "context_hint": "",
+      "parent_menu": "",
+      "quadrant": "center"
+    },
+    {
+      "id": "s_2",
+      "tag": "input",
+      "interaction_kind": "user_choice",
+      "is_private_input": false,
+      "is_visible": true,
+      "text": "Accept Terms",
+      "aria_label": "",
+      "placeholder": "",
+      "input_type": "checkbox",
+      "context_hint": "",
+      "parent_menu": "",
+      "quadrant": "center"
+    },
+    {
+      "id": "s_3",
+      "tag": "input",
+      "interaction_kind": "user_choice",
+      "is_private_input": false,
+      "is_visible": true,
+      "text": "Citizen",
+      "aria_label": "",
+      "placeholder": "",
+      "input_type": "radio",
+      "context_hint": "",
+      "parent_menu": "",
+      "quadrant": "center"
+    }
+  ]
+}
